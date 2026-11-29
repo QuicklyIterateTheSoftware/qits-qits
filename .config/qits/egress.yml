@@ -1,0 +1,13 @@
+# Routes the qits project's agents may use through qits-egress (qits-2525, qits-2663).
+#
+# qits-deployments reads this file at the wrapper's `main` (which moves only at FINALIZED, after
+# the .config/qits approval) and grants each route to `project:<this project>`; an agent of the
+# project holds it too. The secret is named, never valued: `secret: X` resolves to the qits-egress
+# setting QITS_EGRESS_SECRET_PROJECT_QITS_X, set by a person.
+version: 1
+routes:
+  - name: github
+    target: https://api.github.com
+    secret: GITHUB_READ
+    inject: bearer
+    methods: [GET, HEAD, CONNECT]
