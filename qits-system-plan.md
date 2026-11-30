@@ -190,8 +190,10 @@ DESK leases QUEUED on a signed-out target, with a detail naming the target and i
 
 ### Events (qits-eventstream)
 
-- `TargetLeaseChanged{leaseId, ownerApp, ownerRef, slotType, targetId, state, exitCode, detail}`:
-  on every state change.
+- `TargetLeaseChanged{leaseId, ownerApp, ownerRef, slotType, targetId, state, exitCode, detail,
+  oomKills, oomScope, projectId}`: on every state change. `projectId` (qits-2907) is the SLUG of the
+  project the lease belongs to (its own `projectId`, else a qits-projects DESK lease's `ownerRef`),
+  the key the events store filters a project's events by; absent for a lease no project owns.
 - `TargetLoginChanged{targetId, targetName, claude, kimi, checkedAt}`: on every change of either value.
 
 ### The runner
