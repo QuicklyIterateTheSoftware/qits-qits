@@ -177,6 +177,8 @@ qits.system.targets.slot-images.{ci,workspace,desk}
 qits.system.targets.registry-mirrors.{registry-hosts,mirror-hosts,upstreams}
 qits.system.targets.runner-version-override
 qits.system.targets.reconnect-grace=PT2M
+qits.system.targets.silence-limit=PT1M                        (a runner connection with no frame this long is dropped, qits-2944)
+qits.system.targets.silence-check-interval=15s
 qits.system.targets.commission-reconcile-interval=1h
 qits.system.targets.public-url                                (wss base, default wss://system.qits.${QITS_DOMAIN})
 qits.system.targets.estate-interval=PT1M
