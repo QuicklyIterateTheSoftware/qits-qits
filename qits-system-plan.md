@@ -138,6 +138,12 @@ This amends decision 1 above. **Writes are allowed in the `targets` module only*
 rows, lease rows and work-volume rows, plus runner control sent over its own socket. Every
 docker read under "Sources of truth" stays read-only, unchanged.
 
+Amended again by qits-2904: **the `targets` module files and resolves sign-in issues** at
+qits-projects (`POST /projects/api/work` with an ISSUE, `POST …/work/{id}/status` to RESOLVED),
+as its own `qits:system` client, and reads qits-egress's claude login status (`GET
+/egress/api/claude-credential`, never a token). That is the only write outside its own store and
+socket; it is bookkept in `login_issue` and described under "Sign-in issues" below.
+
 ### Database
 
 - `target`: id, name, slots_total, minimums (`min_ci`, `min_workspace`, `min_desk`), optional
@@ -147,6 +153,9 @@ docker read under "Sources of truth" stays read-only, unchanged.
 - `lease`: id, slot_type (CI/WORKSPACE/DESK), owner_app, owner_ref, project_id, work_key,
   pin_target_id, target_id, priority, state, spec, spec_hash, exit_code, timestamps.
 - `work_volume`: owner_app, work_key, target_id, volume_name, timestamps.
+- `login_issue` (qits-2904): subject (`target:<id>` or `qits-egress`), harness, target_id,
+  target_name, issue (qualified id at qits-projects), opened_at, resolved_at, resolution; one open
+  row per (subject, harness).
 
 ### Doors — `/system/api`
 
@@ -177,6 +186,8 @@ qits.system.targets.slot-images.{ci,workspace,desk}
 qits.system.targets.registry-mirrors.{registry-hosts,mirror-hosts,upstreams}
 qits.system.targets.runner-version-override
 qits.system.targets.reconnect-grace=PT2M
+qits.system.targets.silence-limit=PT1M                        (a runner connection with no frame this long is dropped, qits-2944)
+qits.system.targets.silence-check-interval=15s
 qits.system.targets.commission-reconcile-interval=1h
 qits.system.targets.public-url                                (wss base, default wss://system.qits.${QITS_DOMAIN})
 qits.system.targets.estate-interval=PT1M
@@ -187,6 +198,27 @@ qits.system.targets.healthcheck.timeout=PT5M
 A failing `login` or `slots` health check is reported and never quarantines a target (decided
 2026-10-23): a signed-out target must not stop CI. The sign-in gate still holds WORKSPACE and
 DESK leases QUEUED on a signed-out target, with a detail naming the target and its login command.
+
+### Sign-in issues (qits-2904)
+
+A target that is registered, connected and can ever run WORKSPACE, DESK or AGENT leases, reading
+ABSENT for a harness in `qits.system.targets.login-issues.harnesses` (default `claude`), gets one
+OPEN issue in `login-issues.project` (default `qits`), at most 280 characters, ending with
+`qits targets sign-in --target <name> --harness <harness>`. A dead claude login in qits-egress
+(held, and not usable or its last refresh failed) is one issue naming a connected target to sign in
+on, and holds back the per-target claude issues while it lasts. Each resolves itself once the login
+reads PRESENT again (or qits-egress's is usable), or its target is deleted or stops running those
+leases. One open issue per `(subject, harness)`; a pass on every login change and every
+`login-issues.sweep` (PT5M).
+
+```
+qits.system.targets.login-issues.enabled=true
+qits.system.targets.login-issues.harnesses=claude
+qits.system.targets.login-issues.project=qits
+qits.system.targets.login-issues.sweep=PT5M
+qits.system.targets.login-issues.projects-url=https://projects.qits.${QITS_DOMAIN}/projects/api
+qits.system.targets.login-issues.egress-url=https://egress.qits.${QITS_DOMAIN}/egress/api
+```
 
 ### Events (qits-eventstream)
 
