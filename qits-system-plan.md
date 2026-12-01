@@ -226,10 +226,12 @@ qits.system.targets.login-issues.egress-url=https://egress.qits.${QITS_DOMAIN}/e
 
 ### Events (qits-eventstream)
 
-- `TargetLeaseChanged{leaseId, ownerApp, ownerRef, slotType, targetId, state, exitCode, detail,
-  oomKills, oomScope, projectId}`: on every state change. `projectId` (qits-2907) is the SLUG of the
-  project the lease belongs to (its own `projectId`, else a qits-projects DESK lease's `ownerRef`),
+- `TargetLeaseChanged{leaseId, ownerApp, ownerRef, slotType, targetId, targetName, state, exitCode,
+  detail, oomKills, oomScope, projectId}`: on every state change. `projectId` (qits-2907) is the SLUG of
+  the project the lease belongs to (its own `projectId`, else a qits-projects DESK lease's `ownerRef`),
   the key the events store filters a project's events by; absent for a lease no project owns.
+  `targetName` (qits-2956) is the target's name, the readable twin of `targetId`, which stays the
+  machine id no screen shows; absent while the lease has no target.
 - `TargetLoginChanged{targetId, targetName, claude, kimi, checkedAt}`: on every change of either value.
 
 ### The runner
