@@ -149,7 +149,10 @@ socket; it is bookkept in `login_issue` and described under "Sign-in issues" bel
 - `target`: id, name, slots_total, minimums (`min_ci`, `min_workspace`, `min_desk`), optional
   maximums (`max_ci`, `max_workspace`, `max_desk`; null is no ceiling, qits-1813), capabilities,
   credential_volume, login_claude/login_kimi, registration_token_id/subject, client_id,
-  quarantine and health columns.
+  quarantine and health columns. `slots_total` is the effective total (qits-2940): the smaller of
+  `slots_setting` (an operator's ceiling, null is none) and `slots_by_memory` (the most leases of
+  one type the target's memory holds, null when it cannot be derived) where either is known, else
+  `slots_reported` (the runner's last `hello`).
 - `lease`: id, slot_type (CI/WORKSPACE/DESK), owner_app, owner_ref, project_id, work_key,
   pin_target_id, target_id, priority, state, spec, spec_hash, exit_code, timestamps.
 - `work_volume`: owner_app, work_key, target_id, volume_name, timestamps.
@@ -162,8 +165,9 @@ socket; it is bookkept in `login_issue` and described under "Sign-in issues" bel
 | Door | Roles | Notes |
 |---|---|---|
 | `POST /targets` | admin, admin-agent, system | answers the target plus `installLine`, once |
-| `GET /targets`, `GET /targets/{id}`, `GET /targets/{id}/health` | admin, admin-agent, system, agent | DTO carries slots, minimums, maximums, used, login, credentialVolume, loginCommand, kimiLoginCommand, connected, quarantined, runnerVersion |
-| `PATCH /targets/{id}` | admin, admin-agent, system | 409 `MINIMUMS_EXCEED_TOTAL`; 409 `MAXIMUM_BELOW_RESERVATION` (qits-1813: a type never runs more leases than its maximum) |
+| `GET /targets`, `GET /targets/{id}`, `GET /targets/{id}/health` | admin, admin-agent, system, agent | DTO carries slotsTotal (the effective total), `slots{setting, byMemory, reported, source: SETTING\|MEMORY\|REPORTED}` (qits-2940), minimums, maximums, used, login, credentialVolume, loginCommand, kimiLoginCommand, connected, quarantined, runnerVersion |
+| `PATCH /targets/{id}` | admin, admin-agent, system | 409 `MINIMUMS_EXCEED_TOTAL` against the total the patch results in; 409 `MAXIMUM_BELOW_RESERVATION` (qits-1813: a type never runs more leases than its maximum); `slots` (qits-2940): 0..1024 sets the operator's ceiling, an explicit null clears it, absent leaves it |
+| `POST /targets/{id}/slots/recalculate` | the `PATCH` roles | qits-2940, `recalculateTargetSlots`: recalculates the effective total now, answers the target; a moved total is acked to the runner |
 | `DELETE /targets/{id}` | admin, admin-agent, system | 409 `TARGET_BUSY` while a lease is not ENDED; else sends `Retire` |
 | `POST /targets/{id}/registration-token` | admin, admin-agent, system | rotates the token, answers a new `installLine` |
 | `POST /targets/{id}/greenlight` | admin, admin-agent | |
