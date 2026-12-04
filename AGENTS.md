@@ -26,18 +26,22 @@ The component directory name says what the thing is, never how it is built:
 `qits-database`, not `qits-postgresql`. The implementation may change, the
 component does not.
 
-Repository names follow the `<component>[-<modifier>]-<role>[-<tech>]` grammar:
+Repository names follow the `<component>[-<modifier>]-[<language>]<role>` grammar:
 `qits-ci-service`, `qits-ci-frontend`, `qits-ci-daemon`, `qits-idp-service`,
-`qits-eventstream-javalib`. Roles are `service`, `frontend`, `app`, `daemon`,
-`oci`, `cli`, `javalib`, `jslib` and `monorepo` (`app`: a deployable application
+`qits-eventstream-javalib`, `qits-integrations-golib`. Roles are `service`, `frontend`, `app`, `daemon`,
+`oci`, `cli`, `lib` and `monorepo` (`app`: a deployable application
 of its own, such as `qits-landing-app`; `monorepo`: one repository that releases
 several kinds, such as `qits-platform-access-monorepo`, which releases the `qits`
-CLI, its commands library and the MCP service image); a tech suffix appears only
-where the role alone is ambiguous. The role tells a reader what a repository is;
+CLI, its commands library and the MCP service image). The language prefix is
+written onto the role with no hyphen (`goservice`, `golib`, `javalib`, `jslib`;
+owner ruling 2026-12-04). A library always carries it. Any other role carries it
+only when it is not the platform's default language for that role — Java for
+`service`, `daemon` and `cli`, TypeScript for `frontend` and `app` — so
+`qits-githost-service` is Java and `qits-githost-goservice` is its Go
+counterpart, side by side in `components/qits-githost/`. The role tells a reader what a repository is;
 it decides nothing. What a repository builds and publishes is declared in its own
 `.config/qits/`, never read from its name (owner ruling 2026-11-03; removing the
-remaining name derivation is qits-1834). See `wrapper-reorganization-plan.md` for the full map of which
-repository belongs to which component.
+remaining name derivation is qits-1834). `.gitmodules` is the map of which repository belongs to which component.
 
 **`platform` is not a modifier, and the tier it named is gone.** A service used
 to be one of two kinds — an ENVIRONMENT service, addressed `dev-qits-ci`, or a
