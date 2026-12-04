@@ -76,12 +76,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-observability-frontend"]
-	path = components/qits-observability/qits-observability-frontend
-	url = ../qits-observability-frontend.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-artifacts-frontend"]
 	path = components/qits-artifacts/qits-artifacts-frontend
 	url = ../qits-artifacts-frontend.git
