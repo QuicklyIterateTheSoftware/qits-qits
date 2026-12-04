@@ -41,8 +41,7 @@ only when it is not the platform's default language for that role — Java for
 counterpart, side by side in `components/qits-githost/`. The role tells a reader what a repository is;
 it decides nothing. What a repository builds and publishes is declared in its own
 `.config/qits/`, never read from its name (owner ruling 2026-11-03; removing the
-remaining name derivation is qits-1834). See `wrapper-reorganization-plan.md` for the full map of which
-repository belongs to which component.
+remaining name derivation is qits-1834). `.gitmodules` is the map of which repository belongs to which component.
 
 **`platform` is not a modifier, and the tier it named is gone.** A service used
 to be one of two kinds — an ENVIRONMENT service, addressed `dev-qits-ci`, or a
