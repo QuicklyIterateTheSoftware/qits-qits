@@ -298,3 +298,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-eventstream-golib"]
+	path = components/qits-eventstream/qits-eventstream-golib
+	url = ../qits-eventstream-golib.git
+	branch = main
+	ignore = all
+	update = merge
