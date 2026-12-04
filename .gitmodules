@@ -238,12 +238,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-system-frontend"]
-	path = components/qits-system/qits-system-frontend
-	url = ../qits-system-frontend.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-workspace-editor-oci"]
 	path = components/qits-workspaces/qits-workspace-editor-oci
 	url = ../qits-workspace-editor-oci.git
