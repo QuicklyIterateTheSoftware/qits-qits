@@ -202,12 +202,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-mirror-frontend"]
-	path = components/qits-mirror/qits-mirror-frontend
-	url = ../qits-mirror-frontend.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-containers-service"]
 	path = components/qits-containers/qits-containers-service
 	url = ../qits-containers-service.git
