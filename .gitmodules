@@ -220,12 +220,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-orchestrator-frontend"]
-	path = components/qits-orchestrator/qits-orchestrator-frontend
-	url = ../qits-orchestrator-frontend.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-maintenance-service"]
 	path = components/qits-maintenance/qits-maintenance-service
 	url = ../qits-maintenance-service.git
