@@ -166,12 +166,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-githost-frontend"]
-	path = components/qits-githost/qits-githost-frontend
-	url = ../qits-githost-frontend.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-containers-service"]
 	path = components/qits-containers/qits-containers-service
 	url = ../qits-containers-service.git
