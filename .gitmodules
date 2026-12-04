@@ -292,3 +292,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-integrations-golib"]
+	path = components/qits-integrations/qits-integrations-golib
+	url = ../qits-integrations-golib.git
+	branch = main
+	ignore = all
+	update = merge
