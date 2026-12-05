@@ -233,6 +233,9 @@ qits.system.targets.login-issues.egress-url=https://egress.qits.${QITS_DOMAIN}/e
   `targetName` (qits-2956) is the target's name, the readable twin of `targetId`, which stays the
   machine id no screen shows; absent while the lease has no target.
 - `TargetLoginChanged{targetId, targetName, claude, kimi, checkedAt}`: on every change of either value.
+- `TargetOomKilled{targetId, targetName, nodeOomKills, kernelOomKills, delta, projectIds}`: when the
+  node's OOM counter rose (qits-1818). Each of `projectIds` (qits-2956) is the SLUG of a project whose
+  lease occupied the target then; a project whose slug cannot be read keeps its id.
 
 ### The runner
 
