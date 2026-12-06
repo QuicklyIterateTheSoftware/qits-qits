@@ -316,3 +316,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-public-service"]
+	path = components/qits-public/qits-public-service
+	url = ../qits-public-service.git
+	branch = main
+	ignore = all
+	update = merge
