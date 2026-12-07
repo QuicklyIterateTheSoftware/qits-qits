@@ -37,8 +37,7 @@ written onto the role with no hyphen (`goservice`, `golib`, `javalib`, `jslib`;
 owner ruling 2026-12-04). A library always carries it. Any other role carries it
 only when it is not the platform's default language for that role — Java for
 `service`, `daemon` and `cli`, TypeScript for `frontend` and `app` — so
-`qits-githost-service` is Java and `qits-githost-goservice` is its Go
-counterpart, side by side in `components/qits-githost/`. The role tells a reader what a repository is;
+`qits-ci-service` is Java and `qits-githost-goservice` is a Go service. The role tells a reader what a repository is;
 it decides nothing. What a repository builds and publishes is declared in its own
 `.config/qits/`, never read from its name (owner ruling 2026-11-03; removing the
 remaining name derivation is qits-1834). `.gitmodules` is the map of which repository belongs to which component.
