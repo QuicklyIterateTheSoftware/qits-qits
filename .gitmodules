@@ -328,3 +328,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-workspaces-goservice"]
+	path = components/qits-workspaces/qits-workspaces-goservice
+	url = ../qits-workspaces-goservice.git
+	branch = main
+	ignore = all
+	update = merge
