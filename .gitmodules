@@ -328,3 +328,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-certificates-javalib"]
+	path = components/qits-certificates/qits-certificates-javalib
+	url = ../qits-certificates-javalib.git
+	branch = main
+	ignore = all
+	update = merge
