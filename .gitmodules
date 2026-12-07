@@ -232,18 +232,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-agents-contract-javalib"]
-	path = components/qits-agents/qits-agents-contract-javalib
-	url = ../qits-agents-contract-javalib.git
-	branch = main
-	ignore = all
-	update = merge
-[submodule "qits-agents-roster-javalib"]
-	path = components/qits-agents/qits-agents-roster-javalib
-	url = ../qits-agents-roster-javalib.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-agents-daemon"]
 	path = components/qits-agents/qits-agents-daemon
 	url = ../qits-agents-daemon.git
