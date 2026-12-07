@@ -322,3 +322,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-system-golib"]
+	path = components/qits-system/qits-system-golib
+	url = ../qits-system-golib.git
+	branch = main
+	ignore = all
+	update = merge
