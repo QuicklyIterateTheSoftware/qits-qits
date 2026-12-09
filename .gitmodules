@@ -34,12 +34,6 @@
 	ignore = all
 	branch = main
 	update = merge
-[submodule "qits-workspaces-service"]
-	path = components/qits-workspaces/qits-workspaces-service
-	url = ../qits-workspaces-service.git
-	ignore = all
-	branch = main
-	update = merge
 [submodule "qits-stt-service"]
 	path = components/qits-stt/qits-stt-service
 	url = ../qits-stt-service.git
