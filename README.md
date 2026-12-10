@@ -9,20 +9,19 @@ the code is written like one.
 
 Using this approach will most likely not work with brownfield projects.
 
-Set `QITS_DOMAIN` at bootstrap to serve a real domain: qits-platform-dns
-becomes its authoritative nameserver and the edge gets HTTPS with a Let's
-Encrypt certificate slot. See the qits-bootstrap-cli README for the knobs
-and the issuance step.
+Set `QITS_DOMAIN` at bootstrap to serve a real domain: qits-dns writes its
+records, and qits-certificates gets a Let's Encrypt wildcard certificate for
+it. See the qits-bootstrap-cli README for the knobs and the issuance step.
 
 ## Credentials on a development host
 
-Every request through the edge — maven, npm, docker, git, plain curl —
+Every request to a platform service — maven, npm, docker, git, plain curl —
 authenticates, reads included. Workstation setup — signing in, git, and
 the npm and Maven registries — is in `qits help guide --for
 workstation`. Run it on a fresh machine before anything else.
 
 Docker has no `qits` login yet. `docker login` against the registry and
-mirror vhosts takes a client the idp commissions for this machine: the
+mirror hosts takes a client the idp commissions for this machine: the
 bootstrap report prints the one-liner (a `POST /idp/api/clients`), and
 the answer's `clientId` and `secret` are the pair. It does not survive a
 re-bootstrap; hand it back with `DELETE /idp/api/clients/<clientId>`.
@@ -30,8 +29,18 @@ re-bootstrap; hand it back with `DELETE /idp/api/clients/<clientId>`.
 ## Addressing
 
 There is one address model: every platform service is
-`https://<label>.qits.<QITS_DOMAIN>`, reached through the edge (epic
-qits-428). The label is the service's `host:` in its
+`https://<label>.qits.<QITS_DOMAIN>` (epic qits-428), served by the service
+itself. There is no edge in front of it (retired 2026-12-10):
+
+- Each service ends TLS itself, with the wildcard certificate from
+  qits-certificates, and checks every credential with its own ingress gate.
+- qits-dns writes the records. A private service's name answers its address
+  on `qits-private`, which only the WireGuard tunnel routes.
+- The WireGuard gateway (qits-gateway) routes each peer, a workstation, a
+  device or a node, to those addresses.
+- qits-public is the one public host. It serves no path yet.
+- qits-edge-service still builds, and deploys nothing.
+ The label is the service's `host:` in its
 `.config/qits/deployments.yml`, else its application name without `qits-`
 (`registry` is qits-artifacts, `mcp` the MCP service). The platform project
 `qits` has no environment label, so `QITS_ENVIRONMENT` never enters an
@@ -41,33 +50,24 @@ and agents do, with their own `qits:system` bearer from
 configuration entries, and a service without `QITS_DOMAIN` refuses to start.
 A call to the process's own host goes to `http://localhost:8080`.
 
-Four exceptions, and nothing else names an internal alias:
+Three exceptions, and nothing else names an internal alias:
 
-- **E1, the edge itself.** It dials upstreams by the `upstreamHost` in its
-  projection, and dials qits-idp (`QITS_EDGE_IDP_DIAL_URL`), qits-events (its
-  catch-up), qits-observability (its own telemetry) and its Postgres on
-  `qits-net`. It cannot dial itself, so it serves the platform labels
-  (`idp`, `registry`, `mirror`, `githost`) before its catch-up ends.
-- **E2, the edge's own image and the cold boot.** qits-edge deploys
-  start-first, so the old edge serves the pull of the new image. Before the
-  edge is ready, qits-bootstrap-cli makes its API calls on internal aliases,
-  and switches each label to its edge host once `edge-ready` has proved it.
-  Its image pushes never use a machine name: they wait until
-  `registry.qits.<domain>` serves a real certificate (`registry-ready`) and
-  push there. The edge answers a machine name such as
-  `registry.dev.localhost` with a 404.
-- **E3, the deployer's break-glass.** In qits-deployments only, a peer call
+- **The cold boot.** qits-bootstrap-cli makes its API calls on internal
+  aliases until it has proved a service's name serves a trusted
+  certificate (`names-ready`). Its image pushes never use a machine name:
+  they wait until `registry.qits.<domain>` serves a real certificate
+  (`registry-ready`) and push there.
+- **The deployer's break-glass.** In qits-deployments only, a peer call
   that still fails after qits-http-core's 30 s switchover retry gets one more
-  try on `http://<env>-qits-<app>:8080`, logged as `edge unavailable; using
-  internal address for <app>`.
-- **E4, databases.** Postgres stays on `qits-net` (`QITS_RESOURCE_*_URL`
+  try on `http://<env>-qits-<app>:8080`. The log line still says `edge
+  unavailable; using internal address for <app>`.
+- **Databases.** Postgres stays on `qits-net` (`QITS_RESOURCE_*_URL`
   JDBC).
 
-Telemetry goes through the edge too: services export with
-`qits-telemetry-core`, whose OTLP exporters carry the `qits` bearer, and the
-edge records no span for the ingest path. Services stay attached to
-`qits-net`, because the edge and Postgres reach them there; only the
-addressing changed. Measured results are on epic qits-428's thread.
+Telemetry uses the same addresses: services export with
+`qits-telemetry-core`, whose OTLP exporters carry the `qits` bearer, to
+qits-observability's own host. Services stay attached to `qits-net`, because
+Postgres reaches them there. Measured results are on epic qits-428's thread.
 
 ## Branching model
 

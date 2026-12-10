@@ -416,8 +416,8 @@ worktree prune` is what clears it.
 `QITS_TOKEN` makes it the token home: the CLI reads that bearer once per process,
 holds it in memory for the process's whole life and never writes it to disk.
 There is no `qits login` to run in here, and the browser flows are refused
-outright. It dials each service on the public edge itself —
-`https://<app>.qits.<QITS_DOMAIN>`, the only place that token is accepted — so
+outright. It dials each service at its own host itself —
+`https://<app>.qits.<QITS_DOMAIN>`, where the service checks the token — so
 none of the addressing needs composing by hand. (In-platform mode, which dials
 the wire aliases, is chosen only by `QITS_PLATFORM=true`: the central MCP service
 sets it, with the caller's own credential.)
