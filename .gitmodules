@@ -64,12 +64,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-events-service"]
-	path = components/qits-events/qits-events-service
-	url = ../qits-events-service.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-eventstream-javalib"]
 	path = components/qits-eventstream/qits-eventstream-javalib
 	url = ../qits-eventstream-javalib.git
