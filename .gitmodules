@@ -334,3 +334,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-events-goservice"]
+	path = components/qits-events/qits-events-goservice
+	url = ../qits-events-goservice.git
+	branch = main
+	ignore = all
+	update = merge
