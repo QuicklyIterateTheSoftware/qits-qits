@@ -39,7 +39,6 @@ itself. There is no edge in front of it (retired 2026-12-10):
 - The WireGuard gateway (qits-gateway) routes each peer, a workstation, a
   device or a node, to those addresses.
 - qits-public is the one public host. It serves no path yet.
-- qits-edge-service still builds, and deploys nothing.
  The label is the service's `host:` in its
 `.config/qits/deployments.yml`, else its application name without `qits-`
 (`registry` is qits-artifacts, `mcp` the MCP service). The platform project
