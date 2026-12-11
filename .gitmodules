@@ -64,12 +64,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-idp-service"]
-	path = components/qits-idp/qits-idp-service
-	url = ../qits-idp-service.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-build-images-oci"]
 	path = components/qits-build-images/qits-build-images-oci
 	url = ../qits-build-images-oci.git
