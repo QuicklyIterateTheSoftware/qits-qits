@@ -220,12 +220,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-egress-service"]
-	path = components/qits-egress/qits-egress-service
-	url = ../qits-egress-service.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-toggles-service"]
 	path = components/qits-toggles/qits-toggles-service
 	url = ../qits-toggles-service.git
