@@ -1,0 +1,102 @@
+# qits-release steps for the qits-qits wrapper repository (qits-3377, qits-3380).
+# The wrapper has no archetype in .config/qits/release.yml because its release gates the
+# estate declaration (.gitmodules and every 160000 gitlink pin) rather than compiling a service.
+build:
+  - name: check gitmodules
+    memory: 256
+    timeout: 300
+    script: |
+      set -eu
+      test -f .gitmodules || { echo "the wrapper declares no .gitmodules" >&2; exit 1; }
+      paths=$(git config -f .gitmodules --get-regexp 'submodule\..*\.path' | awk '{print $2}')
+      test -n "$paths" || { echo ".gitmodules declares no submodules" >&2; exit 1; }
+      dupes=$(printf '%s\n' "$paths" | sort | uniq -d)
+      test -z "$dupes" || { echo "two entries share a path:" "$dupes" >&2; exit 1; }
+      bad=$(git config -f .gitmodules --get-regexp 'submodule\..*\.url' | awk '$2 !~ /^\.\.\// {print $2}')
+      test -z "$bad" || { echo "non-relative submodule url(s):" "$bad" >&2; exit 1; }
+      count=$(printf '%s\n' "$paths" | wc -l)
+      echo "the estate declares $count submodules, all paths unique, all urls relative"
+
+  - name: check estate pins
+    memory: 512
+    timeout: 900
+    script: |
+      set -eu
+      test -f .gitmodules || { echo "the wrapper declares no .gitmodules" >&2; exit 1; }
+      keys=$(git config -f .gitmodules --name-only --get-regexp '^submodule\..*\.path$' || :)
+      test -n "$keys" || { echo ".gitmodules declares no submodules" >&2; exit 1; }
+      test -n "${QITS_CI_REPOSITORY_URL:-}" || {
+        echo "this run was given no repository url, so no sibling is addressable" >&2; exit 1; }
+
+      if [ -n "${QITS_NODE_GIT_URL:-}" ]; then
+        repo_path=${QITS_CI_REPOSITORY_URL#https://*/}
+        project_seg=${repo_path#git/}
+        project_seg=${project_seg%%/*}
+        origin_parent="${QITS_NODE_GIT_URL%/}/$project_seg"
+      else
+        origin_parent="${QITS_CI_REPOSITORY_URL%/*}"
+      fi
+
+      failed=0
+      checked=0
+      for key in $keys; do
+        name=${key#submodule.}
+        name=${name%.path}
+        path=$(git config -f .gitmodules --get "$key")
+        case "$name" in
+          ''|*..*|*[!0-9A-Za-z._-]*)
+            echo "refusing an implausible submodule name: $name" >&2; exit 1 ;;
+        esac
+
+        entry=$(git ls-tree HEAD -- "$path")
+        if [ -z "$entry" ]; then
+          echo "$name: .gitmodules declares $path, and the fold's tree has nothing there" >&2
+          failed=$((failed + 1))
+          continue
+        fi
+        mode=$(printf '%s\n' "$entry" | awk '{print $1}')
+        sha=$(printf '%s\n' "$entry" | awk '{print $3}')
+        if [ "$mode" != "160000" ]; then
+          echo "$name: $path is mode $mode in the fold's tree, not a 160000 gitlink" >&2
+          failed=$((failed + 1))
+          continue
+        fi
+
+        sibling="$origin_parent/$name"
+        if ! refs=$(git ls-remote "$sibling" 2>/dev/null); then
+          echo "$name: cannot read $sibling, so its pin $sha cannot be checked" >&2
+          failed=$((failed + 1))
+          continue
+        fi
+        if printf '%s\n' "$refs" \
+             | awk -v s="$sha" '$1==s && ($2 ~ /^refs\/(heads|tags)\//) {f=1} END{exit !f}'; then
+          checked=$((checked + 1))
+          echo "$name is pinned at $sha, which $name holds"
+          continue
+        fi
+
+        tmp=$(mktemp -d)
+        git -C "$tmp" init -q --bare
+        if ! git -C "$tmp" fetch -q --no-tags "$sibling" \
+               '+refs/heads/*:refs/estate/heads/*' '+refs/tags/*:refs/estate/tags/*'; then
+          rm -rf "$tmp"
+          echo "$name: cannot read $sibling, so its pin $sha cannot be checked" >&2
+          failed=$((failed + 1))
+          continue
+        fi
+        if ! git -C "$tmp" cat-file -e "$sha^{commit}" 2>/dev/null; then
+          rm -rf "$tmp"
+          echo "$name: pinned at $sha, which $sibling holds on no branch and no tag" >&2
+          failed=$((failed + 1))
+          continue
+        fi
+        rm -rf "$tmp"
+        checked=$((checked + 1))
+        echo "$name is pinned at $sha, which $name holds"
+      done
+
+      test "$failed" = 0 || {
+        echo "$failed of the declared submodules do not carry a pin this estate can stand on;" >&2
+        echo "the pins live in the branch, so fix them there - a release will not write them." >&2
+        exit 1; }
+      echo "all $checked declared submodules are pinned at a commit their own repository holds"
