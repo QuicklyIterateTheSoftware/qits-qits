@@ -322,3 +322,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-idp-goservice"]
+	path = components/qits-idp/qits-idp-goservice
+	url = ../qits-idp-goservice.git
+	branch = main
+	ignore = all
+	update = merge
