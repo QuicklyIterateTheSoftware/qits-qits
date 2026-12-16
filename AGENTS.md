@@ -428,7 +428,7 @@ The commands an agent reaches for:
     qits repositories list --project qits
     qits work list | details | create | update | transition | status | comment
     qits release-request list | create | join | withdraw
-    qits ci runs | run | retry
+    qits release-request steps | step | rerun-step | cancel-step
     qits events                     # open stream, never returns — bound it
     qits observe --filter ...       # the --filter is required
 
@@ -448,14 +448,10 @@ and never returns, so run it non-interactively and you hang until something
 kills you. Bound it whenever the question is merely whether something arrived —
 `timeout 30 qits events`, or put it in the background and read its output.
 
-Believe the door, not the help. `qits ci runs` answers perfectly well on this
-credential, while the `qits ci` group's own help (`qits ci --help`, not `qits ci
-runs --help`, which names no role at all) and the `qits ci` section of `qits help
-skill` both say reading runs needs `qits:admin` or `qits:system` — roles this
-credential does not hold. All of the help is hand-written prose that the surface
-moved out from under, roles and subcommands alike, so the
-403 you get or do not get, and the command you actually run, are the truth.
-`qits observe` likewise works here, though not bare: it exits 2 with `Missing
+Believe the door, not the help. The help is hand-written prose that the surface
+moved out from under, roles and subcommands alike, so the 403 you get or do not
+get, and the command you actually run, are the truth. `qits observe`, for one,
+works here, though not bare: it exits 2 with `Missing
 required option: '--filter=<conditions>'` until you give it one.
 
 `/etc/qits-cli-version` holds a single line, `qits=<version>`, and is the cheap
