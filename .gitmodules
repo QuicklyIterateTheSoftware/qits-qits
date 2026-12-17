@@ -118,12 +118,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-maintenance-service"]
-	path = components/qits-maintenance/qits-maintenance-service
-	url = ../qits-maintenance-service.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-system-service"]
 	path = components/qits-system/qits-system-service
 	url = ../qits-system-service.git
