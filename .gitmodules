@@ -34,12 +34,6 @@
 	ignore = all
 	branch = main
 	update = merge
-[submodule "qits-projects-service"]
-	path = components/qits-projects/qits-projects-service
-	url = ../qits-projects-service.git
-	ignore = all
-	branch = main
-	update = merge
 [submodule "qits-ui-components-jslib"]
 	path = components/qits-ui-components/qits-ui-components-jslib
 	url = ../qits-ui-components-jslib.git
