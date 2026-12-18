@@ -310,3 +310,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-landing-kotlinapp"]
+	path = components/qits-landing/qits-landing-kotlinapp
+	url = ../qits-landing-kotlinapp.git
+	branch = main
+	ignore = all
+	update = merge
