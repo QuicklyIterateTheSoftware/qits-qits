@@ -304,3 +304,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-network-access-tunnel-golib"]
+	path = components/qits-network-access/qits-network-access-tunnel-golib
+	url = ../qits-network-access-tunnel-golib.git
+	branch = main
+	ignore = all
+	update = merge
