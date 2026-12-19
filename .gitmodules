@@ -304,3 +304,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-onboarding-goservice"]
+	path = components/qits-onboarding/qits-onboarding-goservice
+	url = ../qits-onboarding-goservice.git
+	branch = main
+	ignore = all
+	update = merge
