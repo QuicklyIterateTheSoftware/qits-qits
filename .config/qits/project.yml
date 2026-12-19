@@ -29,3 +29,10 @@ front_desk:
     enabled: true
     start_refined: true
     approves: [manual-review, artifact-declarations, automation, contract, config-directory, no-changes]
+
+# Standing workspace agents (qits-4213): persistent project-scoped agents reconciled by
+# qits-projects-goservice and run by qits-workspaces-goservice on qits-workspace-daemon.
+agents:
+  - name: developer
+    description: Develops qits work items end to end, delegating each to subagents.
+    surface: project.agent
