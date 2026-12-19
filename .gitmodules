@@ -106,12 +106,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-orchestrator-service"]
-	path = components/qits-orchestrator/qits-orchestrator-service
-	url = ../qits-orchestrator-service.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-workspace-editor-oci"]
 	path = components/qits-workspaces/qits-workspace-editor-oci
 	url = ../qits-workspace-editor-oci.git
