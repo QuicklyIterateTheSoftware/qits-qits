@@ -28,12 +28,6 @@
 	ignore = all
 	branch = main
 	update = merge
-[submodule "qits-ui-components-jslib"]
-	path = components/qits-ui-components/qits-ui-components-jslib
-	url = ../qits-ui-components-jslib.git
-	ignore = all
-	branch = main
-	update = merge
 [submodule "qits-eventstream-javalib"]
 	path = components/qits-eventstream/qits-eventstream-javalib
 	url = ../qits-eventstream-javalib.git
