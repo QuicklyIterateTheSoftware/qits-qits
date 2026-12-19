@@ -316,3 +316,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-orchestrator-goservice"]
+	path = components/qits-orchestrator/qits-orchestrator-goservice
+	url = ../qits-orchestrator-goservice.git
+	branch = main
+	ignore = all
+	update = merge
