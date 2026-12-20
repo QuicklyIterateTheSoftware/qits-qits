@@ -304,3 +304,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-database-service"]
+	path = components/qits-database/qits-database-service
+	url = ../qits-database-service.git
+	branch = main
+	ignore = all
+	update = merge
