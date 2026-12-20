@@ -298,3 +298,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-workspace-godaemon"]
+	path = components/qits-workspaces/qits-workspace-godaemon
+	url = ../qits-workspace-godaemon.git
+	branch = main
+	ignore = all
+	update = merge
