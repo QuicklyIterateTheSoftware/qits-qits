@@ -1,9 +1,3 @@
-[submodule "qits-workspace-daemon"]
-	path = components/qits-workspaces/qits-workspace-daemon
-	url = ../qits-workspace-daemon.git
-	ignore = all
-	branch = main
-	update = merge
 [submodule "qits-userflows-javalib"]
 	path = components/qits-userflows/qits-userflows-javalib
 	url = ../qits-userflows-javalib.git
@@ -70,18 +64,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-projects-daemon"]
-	path = components/qits-projects/qits-projects-daemon
-	url = ../qits-projects-daemon.git
-	ignore = all
-	update = merge
-	branch = main
-[submodule "qits-registries-javalib"]
-	path = components/qits-registries/qits-registries-javalib
-	url = ../qits-registries-javalib.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-containers-service"]
 	path = components/qits-containers/qits-containers-service
 	url = ../qits-containers-service.git
@@ -97,12 +79,6 @@
 [submodule "qits-workspace-editor-oci"]
 	path = components/qits-workspaces/qits-workspace-editor-oci
 	url = ../qits-workspace-editor-oci.git
-	branch = main
-	ignore = all
-	update = merge
-[submodule "qits-coding-agents"]
-	path = components/qits-agents/qits-coding-agents
-	url = ../qits-coding-agents.git
 	branch = main
 	ignore = all
 	update = merge
