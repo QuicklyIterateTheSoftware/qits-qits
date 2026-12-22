@@ -274,3 +274,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-toggles-goservice"]
+	path = components/qits-toggles/qits-toggles-goservice
+	url = ../qits-toggles-goservice.git
+	branch = main
+	ignore = all
+	update = merge
