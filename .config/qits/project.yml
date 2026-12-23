@@ -36,3 +36,12 @@ agents:
   - name: developer
     description: Develops qits work items end to end, delegating each to subagents.
     surface: project.agent
+
+# Where the names under this project's subdomain come from (qits-4993): a list of sources, each
+# the application that answers the names and the absolute path of its answer. When two sources
+# give the same name, the one listed first wins. Nothing is implied: without this setting the
+# project has no source. An invalid entry makes this whole file invalid, and the last valid
+# configuration stays in force. qits-projects-goservice passes the list on in ProjectChanged.
+names:
+  - application: qits-deployments
+    path: /deployments/api/names
