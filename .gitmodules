@@ -64,12 +64,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-runner-javalib"]
-	path = components/qits-runner/qits-runner-javalib
-	url = ../qits-runner-javalib.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-system-runner-daemon"]
 	path = components/qits-system/qits-system-runner-daemon
 	url = ../qits-system-runner-daemon.git
