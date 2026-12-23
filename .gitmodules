@@ -160,12 +160,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-certificates-javalib"]
-	path = components/qits-certificates/qits-certificates-javalib
-	url = ../qits-certificates-javalib.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-artifacts-goservice"]
 	path = components/qits-artifacts/qits-artifacts-goservice
 	url = ../qits-artifacts-goservice.git
