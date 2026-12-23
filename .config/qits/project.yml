@@ -43,5 +43,5 @@ agents:
 # project has no source. An invalid entry makes this whole file invalid, and the last valid
 # configuration stays in force. qits-projects-goservice passes the list on in ProjectChanged.
 names:
-  - application: qits-deployments
+  - application: qits-deployments-goservice
     path: /deployments/api/names
