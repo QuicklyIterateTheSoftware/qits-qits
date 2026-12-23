@@ -16,12 +16,6 @@
 	ignore = all
 	branch = main
 	update = merge
-[submodule "qits-eventstream-javalib"]
-	path = components/qits-eventstream/qits-eventstream-javalib
-	url = ../qits-eventstream-javalib.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-build-images-oci"]
 	path = components/qits-build-images/qits-build-images-oci
 	url = ../qits-build-images-oci.git
