@@ -70,12 +70,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-system-runner-daemon"]
-	path = components/qits-system/qits-system-runner-daemon
-	url = ../qits-system-runner-daemon.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-bootstrap-javalib"]
 	path = components/qits-bootstrap/qits-bootstrap-javalib
 	url = ../qits-bootstrap-javalib.git
