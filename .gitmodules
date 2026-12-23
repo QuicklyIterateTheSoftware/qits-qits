@@ -1,9 +1,3 @@
-[submodule "qits-userflows-javalib"]
-	path = components/qits-userflows/qits-userflows-javalib
-	url = ../qits-userflows-javalib.git
-	ignore = all
-	branch = main
-	update = merge
 [submodule "qits-integrations-angular-jslib"]
 	path = components/qits-integrations/qits-integrations-angular-jslib
 	url = ../qits-integrations-angular-jslib.git
