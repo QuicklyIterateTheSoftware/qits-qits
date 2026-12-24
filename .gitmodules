@@ -16,12 +16,6 @@
 	ignore = all
 	update = merge
 	branch = main
-[submodule "qits-bootstrap-cli"]
-	path = components/qits-bootstrap/qits-bootstrap-cli
-	url = ../qits-bootstrap-cli.git
-	ignore = all
-	update = merge
-	branch = main
 [submodule "qits-workspace-oci"]
 	path = components/qits-workspaces/qits-workspace-oci
 	url = ../qits-workspace-oci.git
