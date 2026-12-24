@@ -11,7 +11,7 @@ Using this approach will most likely not work with brownfield projects.
 
 Set `QITS_DOMAIN` at bootstrap to serve a real domain: qits-dns writes its
 records, and qits-certificates gets a Let's Encrypt wildcard certificate for
-it. See the qits-bootstrap-cli README for the knobs and the issuance step.
+it. See the qits-bootstrap-gocli README for the knobs and the issuance step.
 
 ## Credentials on a development host
 
@@ -51,7 +51,7 @@ A call to the process's own host goes to `http://localhost:8080`.
 
 Three exceptions, and nothing else names an internal alias:
 
-- **The cold boot.** qits-bootstrap-cli makes its API calls on internal
+- **The cold boot.** qits-bootstrap-gocli makes its API calls on internal
   aliases until it has proved a service's name serves a trusted
   certificate (`names-ready`). Its image pushes never use a machine name:
   they wait until `registry.qits.<domain>` serves a real certificate
