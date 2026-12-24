@@ -52,12 +52,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-containers-javalib"]
-	path = components/qits-containers/qits-containers-javalib
-	url = ../qits-containers-javalib.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-mirror-node-daemon"]
 	path = components/qits-mirror/qits-mirror-node-daemon
 	url = ../qits-mirror-node-daemon.git
