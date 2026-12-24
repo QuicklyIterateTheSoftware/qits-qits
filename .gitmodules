@@ -58,12 +58,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-bootstrap-javalib"]
-	path = components/qits-bootstrap/qits-bootstrap-javalib
-	url = ../qits-bootstrap-javalib.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-mirror-node-daemon"]
 	path = components/qits-mirror/qits-mirror-node-daemon
 	url = ../qits-mirror-node-daemon.git
