@@ -250,3 +250,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-bootstrap-gocli"]
+	path = components/qits-bootstrap/qits-bootstrap-gocli
+	url = ../qits-bootstrap-gocli.git
+	branch = main
+	ignore = all
+	update = merge
