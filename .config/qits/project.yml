@@ -9,6 +9,12 @@ supports_environments: false
 # project.work session started by the daemon and reachable on claude.ai.
 front_desk:
   lifecycle: ALWAYS_ON
+  # A new, empty conversation of the desk once the present one is this old (qits-5513). It
+  # begins only while the desk is idle: no turn, background work, open dialog, half-typed
+  # prompt or unheard message. The old conversation stays readable. Nothing wakes the desk
+  # only because time has passed, and this is no exception: it only replaces the
+  # conversation of an idle desk. A duration of at least 1h; absent or 0 is off.
+  new_conversation_every: 24h
   # The delivery loop (qits-1440): the desk's project.delivery session, with its own
   # qits:desk token, dispatches the backlog bugs first, then by priority, then oldest
   # (a rule of thumb, qits-2089), approves what `approves` hands it and starts REFINED
