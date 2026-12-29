@@ -17,6 +17,21 @@ build:
       count=$(printf '%s\n' "$paths" | wc -l)
       echo "the estate declares $count submodules, all paths unique, all urls relative"
 
+  - name: check agents.md size
+    memory: 256
+    timeout: 60
+    script: |
+      set -eu
+      test -f AGENTS.md || { echo "AGENTS.md is missing" >&2; exit 1; }
+      limit=24000
+      size=$(wc -c < AGENTS.md | tr -d '[:space:]')
+      echo "AGENTS.md is $size bytes (Antigravity limit: $limit bytes)"
+      if [ "$size" -gt "$limit" ]; then
+        over=$((size - limit))
+        echo "AGENTS.md exceeds the $limit-byte Antigravity per-file rule limit by $over bytes" >&2
+        exit 1
+      fi
+
   - name: check estate pins
     memory: 512
     timeout: 900
