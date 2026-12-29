@@ -13,9 +13,26 @@ routes:
     inject: basic:x-access-token
     methods: [GET, POST]
     for: application:qits-githost-goservice
+    token:
+      provider: github
+      owner: QuicklyIterateTheSoftware
+      name: qits-backup-QuicklyIterateTheSoftware
+      description: qits-egress backup git push and archive twin rename for project qits
+      expires_in: 365
+      permissions: [contents:write, administration:write]
+      note: Choose All repositories on GitHub (GitHub cannot preselect it).
   - name: backup-api
     target: https://api.github.com/repos/QuicklyIterateTheSoftware
     secret: GITHUB_BACKUP
     inject: bearer
     methods: [GET, PATCH]
     for: application:qits-githost-goservice
+    probe: /rate_limit
+    token:
+      provider: github
+      owner: QuicklyIterateTheSoftware
+      name: qits-backup-QuicklyIterateTheSoftware
+      description: qits-egress backup git push and archive twin rename for project qits
+      expires_in: 365
+      permissions: [contents:write, administration:write]
+      note: Choose All repositories on GitHub (GitHub cannot preselect it).
