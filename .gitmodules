@@ -4,12 +4,6 @@
 	ignore = all
 	branch = main
 	update = merge
-[submodule "qits-integrations-quarkus-javalib"]
-	path = components/qits-integrations/qits-integrations-quarkus-javalib
-	url = ../qits-integrations-quarkus-javalib.git
-	ignore = all
-	branch = main
-	update = merge
 [submodule "qits-build-images-oci"]
 	path = components/qits-build-images/qits-build-images-oci
 	url = ../qits-build-images-oci.git
