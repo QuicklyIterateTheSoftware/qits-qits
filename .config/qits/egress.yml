@@ -1,18 +1,12 @@
-# Routes the qits project declares through qits-egress (qits-2525, qits-2663, qits-3837).
+# Routes the qits project declares through qits-egress (qits-2525, qits-3837).
 #
 # qits-deployments reads this file at the wrapper's `main` (which moves only at FINALIZED, after
-# the .config/qits approval). Ordinary routes are granted to `project:<this project>` (inherited
-# by the project's agents). Routes with `for: application:<app>` are granted exclusively to that
-# platform application under a project-qualified name (`project-<projectId>-<name>`), never to
-# agents. The secret is named, never valued: `secret: X` resolves to the qits-egress setting
-# QITS_EGRESS_SECRET_PROJECT_QITS_X, set by a person.
+# the .config/qits approval). Each route here sets `for: application:<app>` and is granted
+# exclusively to that platform application under a project-qualified name
+# (`project-<projectId>-<name>`), never to agents. The secret is named, never valued: `secret: X`
+# resolves to the qits-egress setting QITS_EGRESS_SECRET_PROJECT_QITS_X, set by a person.
 version: 1
 routes:
-  - name: github
-    target: https://api.github.com
-    secret: GITHUB_READ
-    inject: bearer
-    methods: [GET, HEAD, CONNECT]
   - name: backup-git
     target: https://github.com/QuicklyIterateTheSoftware
     secret: GITHUB_BACKUP
