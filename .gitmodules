@@ -70,12 +70,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-gateway-service"]
-	path = components/qits-gateway/qits-gateway-service
-	url = ../qits-gateway-service.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-system-golib"]
 	path = components/qits-system/qits-system-golib
 	url = ../qits-system-golib.git
