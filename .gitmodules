@@ -160,12 +160,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-network-access-goservice"]
-	path = components/qits-network-access/qits-network-access-goservice
-	url = ../qits-network-access-goservice.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-workspace-godaemon"]
 	path = components/qits-workspaces/qits-workspace-godaemon
 	url = ../qits-workspace-godaemon.git
