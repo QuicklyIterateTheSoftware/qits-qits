@@ -32,25 +32,60 @@ build:
         exit 1
       fi
 
+  # Build steps receive no QITS_TOKEN or githost credentials by design, and QITS_NODE_GIT_URL
+  # was retired in qits-6037. Every qits repository is publicly backed up to GitHub, so sibling
+  # pins are verified against the public GitHub mirror without credentials.
   - name: check estate pins
     memory: 512
     timeout: 900
     script: |
       set -eu
+      export GIT_TERMINAL_PROMPT=0
       test -f .gitmodules || { echo "the wrapper declares no .gitmodules" >&2; exit 1; }
       keys=$(git config -f .gitmodules --name-only --get-regexp '^submodule\..*\.path$' || :)
       test -n "$keys" || { echo ".gitmodules declares no submodules" >&2; exit 1; }
-      test -n "${QITS_CI_REPOSITORY_URL:-}" || {
-        echo "this run was given no repository url, so no sibling is addressable" >&2; exit 1; }
 
-      if [ -n "${QITS_NODE_GIT_URL:-}" ]; then
-        repo_path=${QITS_CI_REPOSITORY_URL#https://*/}
-        project_seg=${repo_path#git/}
-        project_seg=${project_seg%%/*}
-        origin_parent="${QITS_NODE_GIT_URL%/}/$project_seg"
-      else
-        origin_parent="${QITS_CI_REPOSITORY_URL%/*}"
-      fi
+      origin_parent="https://github.com/QuicklyIterateTheSoftware"
+      tmp_base="${QITS_STEP_TMP:-/tmp}"
+      mkdir -p "$tmp_base"
+
+      ls_remote_retry() {
+        url=$1
+        attempt=1
+        while true; do
+          if out=$(timeout 60 git ls-remote "$url" 2>/dev/null); then
+            printf '%s\n' "$out"
+            return 0
+          fi
+          if [ "$attempt" -ge 3 ]; then
+            return 1
+          fi
+          echo "ls-remote $url failed (attempt $attempt of 3); trying again in 5s" >&2
+          sleep 5
+          attempt=$((attempt + 1))
+        done
+      }
+
+      fetch_bare_retry() {
+        dir=$1
+        url=$2
+        attempt=1
+        while true; do
+          rm -rf "$dir"
+          mkdir -p "$dir"
+          git -C "$dir" init -q --bare
+          if timeout 60 git -C "$dir" fetch -q --no-tags --filter=blob:none "$url" \
+               '+refs/heads/*:refs/estate/heads/*' '+refs/tags/*:refs/estate/tags/*'; then
+            return 0
+          fi
+          if [ "$attempt" -ge 3 ]; then
+            return 1
+          fi
+          echo "fetching $url failed (attempt $attempt of 3); trying again in 5s" >&2
+          sleep 5
+          attempt=$((attempt + 1))
+        done
+      }
 
       failed=0
       checked=0
@@ -78,7 +113,7 @@ build:
         fi
 
         sibling="$origin_parent/$name"
-        if ! refs=$(git ls-remote "$sibling" 2>/dev/null); then
+        if ! refs=$(ls_remote_retry "$sibling"); then
           echo "$name: cannot read $sibling, so its pin $sha cannot be checked" >&2
           failed=$((failed + 1))
           continue
@@ -90,10 +125,8 @@ build:
           continue
         fi
 
-        tmp=$(mktemp -d)
-        git -C "$tmp" init -q --bare
-        if ! git -C "$tmp" fetch -q --no-tags "$sibling" \
-               '+refs/heads/*:refs/estate/heads/*' '+refs/tags/*:refs/estate/tags/*'; then
+        tmp=$(mktemp -d "$tmp_base/estate-pin.XXXXXX")
+        if ! fetch_bare_retry "$tmp" "$sibling"; then
           rm -rf "$tmp"
           echo "$name: cannot read $sibling, so its pin $sha cannot be checked" >&2
           failed=$((failed + 1))
