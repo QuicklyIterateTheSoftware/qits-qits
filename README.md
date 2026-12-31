@@ -35,11 +35,13 @@ itself. There is no edge in front of it (retired 2026-12-10):
 - Each service ends TLS itself, with the wildcard certificate from
   qits-certificates, and checks every credential with its own ingress gate.
 - qits-dns writes the records. A private service's name answers its address
-  on `qits-private`, which only the WireGuard tunnel routes.
-- The WireGuard gateway (qits-gateway) routes each peer, a workstation, a
-  device or a node, to those addresses.
-- qits-public is the one public host. It serves no path yet.
- The label is the service's `host:` in its
+  on `qits-private`, routed over the `nodes` shared network (`nodes0`) to
+  enrolled nodes, workstations and devices.
+- Public HTTP paths are served by `public-ingress` on `*.public.<QITS_DOMAIN>`
+  (`qits-gateway`, `qits-public` and the old WireGuard network were retired in
+  epic qits-4989).
+
+The label is the service's `host:` in its
 `.config/qits/deployments.yml`, else its application name without `qits-`
 (`registry` is qits-artifacts, `mcp` the MCP service). The platform project
 `qits` has no environment label, so `QITS_ENVIRONMENT` never enters an
