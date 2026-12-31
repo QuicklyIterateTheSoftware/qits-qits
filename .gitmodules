@@ -184,12 +184,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-stt-goservice"]
-	path = components/qits-stt/qits-stt-goservice
-	url = ../qits-stt-goservice.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-system-runner-godaemon"]
 	path = components/qits-system/qits-system-runner-godaemon
 	url = ../qits-system-runner-godaemon.git
