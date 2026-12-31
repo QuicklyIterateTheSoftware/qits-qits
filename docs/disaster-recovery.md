@@ -65,7 +65,7 @@ qits-bootstrap restore \
   --verify-git
 ```
 
-This restores the `qits-githost` snapshot from `run:<runId>` into `/srv/qits/qits-githost/data` and verifies every bare repository with `git fsck --connectivity-only`.
+This restores the `qits-githost` snapshot from `run:<runId>` directly into `/srv/qits/qits-githost/data` (using restic's `<snapshotId>:<sourcePath> --target <targetDir> --delete` subpath syntax so files are never double-nested and stale files are pruned) and verifies every bare repository with `git fsck --connectivity-only`.
 
 Materialize a local wrapper checkout directly from the restored bare repository (still with zero GitHub dependency):
 
@@ -114,13 +114,14 @@ Because `qits-artifacts` starts empty, every active image referenced by the rest
 
 2. **Reconcile active images across ALL projects (`qits`, `nodes`, `public`, ...):**
 
-   Query the restored `qits_deployments` database and check `qits-artifacts` for every active deployed image tag across every project:
+   Query the restored `qits_deployments` database (all `ACTIVE` deployments and their resolved OCI image coordinates) and check `qits-artifacts` for every active deployed image tag across every project. Authenticate with `--registry-token` (or `QITS_RESTORE_REGISTRY_TOKEN` / `QITS_TOKEN`), `--registry-username`/`--registry-password`, or an existing `docker login registry.qits.<domain>` entry in `~/.docker/config.json`:
 
    ```bash
    qits-bootstrap restore \
      --stage reconcile \
      --postgres-dsn "$QITS_RESTORE_POSTGRES_DSN" \
-     --registry-url "https://registry.qits.<domain>"
+     --registry-url "https://registry.qits.<domain>" \
+     --registry-token "$QITS_TOKEN"
    ```
 
    Every entry printed as `[REBUILD/REPUBLISH]` is an active deployment whose image tag is currently missing (`404`) in `qits-artifacts`.
@@ -135,7 +136,8 @@ Because `qits-artifacts` starts empty, every active image referenced by the rest
    qits-bootstrap restore \
      --stage reconcile \
      --postgres-dsn "$QITS_RESTORE_POSTGRES_DSN" \
-     --registry-url "https://registry.qits.<domain>"
+     --registry-url "https://registry.qits.<domain>" \
+     --registry-token "$QITS_TOKEN"
    ```
 
    Confirm the summary reports `missing_images=0`.
