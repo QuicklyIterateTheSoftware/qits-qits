@@ -178,12 +178,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-system-runner-godaemon"]
-	path = components/qits-system/qits-system-runner-godaemon
-	url = ../qits-system-runner-godaemon.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-bootstrap-gocli"]
 	path = components/qits-bootstrap/qits-bootstrap-gocli
 	url = ../qits-bootstrap-gocli.git
