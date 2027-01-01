@@ -130,12 +130,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-system-goservice"]
-	path = components/qits-system/qits-system-goservice
-	url = ../qits-system-goservice.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-observability-goservice"]
 	path = components/qits-observability/qits-observability-goservice
 	url = ../qits-observability-goservice.git
