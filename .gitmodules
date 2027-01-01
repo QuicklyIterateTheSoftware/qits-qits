@@ -184,3 +184,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-integrations-android-kotlinlib"]
+	path = components/qits-integrations/qits-integrations-android-kotlinlib
+	url = ../qits-integrations-android-kotlinlib.git
+	branch = main
+	ignore = all
+	update = merge
