@@ -190,3 +190,9 @@
 	branch = main
 	ignore = all
 	update = merge
+[submodule "qits-search-goservice"]
+	path = components/qits-search/qits-search-goservice
+	url = ../qits-search-goservice.git
+	branch = main
+	ignore = all
+	update = merge
