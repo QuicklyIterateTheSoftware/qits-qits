@@ -196,12 +196,6 @@
 	branch = main
 	ignore = all
 	update = merge
-[submodule "qits-landing-windows-goapp"]
-	path = components/qits-landing/qits-landing-windows-goapp
-	url = ../qits-landing-windows-goapp.git
-	branch = main
-	ignore = all
-	update = merge
 [submodule "qits-landing-desktop-goapp"]
 	path = components/qits-landing/qits-landing-desktop-goapp
 	url = ../qits-landing-desktop-goapp.git
